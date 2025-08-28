@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muurrbay Events Calendar</title>
+    <meta name="description" content="Community Events Calendar for Muurrbay">
+    <meta name="theme-color" content="#2E7D32">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="icons/icon-192x192.png">
+    <link rel="apple-touch-icon" href="icons/icon-192x192.png">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>Muurrbay Events</h1>
+                <button id="addEventBtn" class="add-btn">+ Add Event</button>
+            </div>
+        </header>
+
+        <!-- Search Bar -->
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Search events..." class="search-input">
+            <select id="categoryFilter" class="category-filter">
+                <option value="">All Categories</option>
+                <option value="community">Community</option>
+                <option value="cultural">Cultural</option>
+                <option value="educational">Educational</option>
+                <option value="social">Social</option>
+            </select>
+        </div>
+
+        <!-- Events List -->
+        <main class="main-content">
+            <div id="eventsList" class="events-list">
+                <!-- Events will be dynamically loaded here -->
+            </div>
+            
+            <div id="noEvents" class="no-events" style="display: none;">
+                <p>No events found. Add your first event!</p>
+            </div>
+        </main>
+
+        <!-- Add Event Modal -->
+        <div id="addEventModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Add New Event</h2>
+                    <button class="close-btn" id="closeModal">&times;</button>
+                </div>
+                <form id="addEventForm" class="event-form">
+                    <div class="form-group">
+                        <label for="eventTitle">Event Title</label>
+                        <input type="text" id="eventTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="eventDate">Date</label>
+                        <input type="date" id="eventDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="eventTime">Time</label>
+                        <input type="time" id="eventTime" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="eventLocation">Location</label>
+                        <input type="text" id="eventLocation" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="eventCategory">Category</label>
+                        <select id="eventCategory" required>
+                            <option value="community">Community</option>
+                            <option value="cultural">Cultural</option>
+                            <option value="educational">Educational</option>
+                            <option value="social">Social</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="eventDescription">Description</label>
+                        <textarea id="eventDescription" rows="3" required></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" id="cancelBtn" class="btn-secondary">Cancel</button>
+                        <button type="submit" class="btn-primary">Add Event</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Event Detail Modal -->
+        <div id="eventDetailModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="detailTitle"></h2>
+                    <button class="close-btn" id="closeDetailModal">&times;</button>
+                </div>
+                <div class="event-details">
+                    <div class="detail-item">
+                        <strong>Date:</strong> <span id="detailDate"></span>
+                    </div>
+                    <div class="detail-item">
+                        <strong>Time:</strong> <span id="detailTime"></span>
+                    </div>
+                    <div class="detail-item">
+                        <strong>Location:</strong> <span id="detailLocation"></span>
+                    </div>
+                    <div class="detail-item">
+                        <strong>Category:</strong> <span id="detailCategory"></span>
+                    </div>
+                    <div class="detail-item">
+                        <strong>Description:</strong> <span id="detailDescription"></span>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button id="deleteEventBtn" class="btn-danger">Delete Event</button>
+                    <button id="closeDetailBtn" class="btn-secondary">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="sw.js"></script>
+</body>
+</html> 
